@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!-- saved from url=(0153)file:///C:/Users/red-c/OneDrive/%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97/%E3%83%9E%E3%82%A4%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AD/poster.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>CHIBATECH PROTOTYPE - ポスター</title>
+    <style>
+        /* A4縦サイズの設定 */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background-color: #e0e6ed; /* プレビュー用背景 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .poster {
+            width: 210mm;
+            height: 297mm;
+            background-color: #ffffff;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 15mm;
+            color: #333;
+        }
+
+        /* 印刷時は影や余白を消す */
+        @media print {
+            body { background-color: white; }
+            .poster { box-shadow: none; margin: 0; padding: 15mm; }
+        }
+
+        /* デザインテーマ: 白と青 */
+        :root {
+            --primary: #1565c0;
+            --secondary: #1e88e5;
+            --accent: #bbdefb;
+            --text-dark: #2c3e50;
+        }
+
+        /* ヘッダー部 */
+        .header {
+            text-align: center;
+            margin-bottom: 8mm;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 5mm;
+        }
+
+        .chibatech-label {
+            font-size: 10pt;
+            font-weight: bold;
+            color: var(--secondary);
+            text-align: left;
+            margin-bottom: 2mm;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 32pt;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 3mm;
+            letter-spacing: 2px;
+        }
+
+        .catchphrase {
+            font-size: 14pt;
+            font-weight: bold;
+            color: var(--text-dark);
+            background-color: var(--accent);
+            display: inline-block;
+            padding: 2mm 5mm;
+            border-radius: 20px;
+        }
+
+        /* メインレイアウト: 3カラム（左・中央・右） */
+        .main-content {
+            display: flex;
+            justify-content: space-between;
+            flex: 1; /* 残りの高さを占有 */
+            margin-bottom: 8mm;
+        }
+
+        .col {
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            gap: 6mm;
+        }
+
+        .col-center {
+            width: 36%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* セクション共通スタイル */
+        .section {
+            background-color: #f8f9fa;
+            border-left: 5px solid var(--primary);
+            padding: 4mm;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            font-size: 11pt;
+            color: var(--primary);
+            margin-bottom: 2mm;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 1mm;
+        }
+
+        .section p, .section li {
+            font-size: 9.5pt;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .section ul {
+            padding-left: 4mm;
+        }
+
+        .section li {
+            margin-bottom: 1mm;
+        }
+
+        /* スマートフォンモックアップ（スクリーンショット用） */
+        .phone-mockup {
+            width: 100%;
+            aspect-ratio: 9 / 19;
+            background-color: #333;
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* iframeでアプリ画面を直接読み込む */
+        .phone-screen iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* スケール調整（少し縮小して全体を映す） */
+            transform: scale(0.9);
+            transform-origin: top center;
+        }
+
+        /* 下部レイアウト: 3カラム（検証・失敗・展望） */
+        .bottom-content {
+            display: flex;
+            gap: 5mm;
+            margin-bottom: 8mm;
+        }
+
+        .bottom-box {
+            flex: 1;
+            background-color: #fff;
+            border: 2px solid var(--accent);
+            padding: 4mm;
+            border-radius: 8px;
+        }
+
+        .bottom-box h2 {
+            font-size: 10.5pt;
+            color: var(--primary);
+            margin-bottom: 2mm;
+            text-align: center;
+        }
+        
+        .bottom-box p, .bottom-box li {
+            font-size: 9pt;
+            line-height: 1.4;
+        }
+
+        /* フッター（QRとURL） */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #eee;
+            padding-top: 4mm;
+            margin-top: auto;
+        }
+
+        .qr-code {
+            width: 25mm;
+            height: 25mm;
+        }
+
+        .urls {
+            font-size: 9pt;
+            color: #555;
+            text-align: left;
+            flex: 1;
+            padding-left: 5mm;
+        }
+
+        .urls strong {
+            color: var(--primary);
+        }
+
+        .qr-container {
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+            background-color: #f0f4f8;
+            padding: 2mm;
+            border-radius: 8px;
+        }
+        .qr-text {
+            font-size: 8pt;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="chibatech-label">CHIBATECH PROTOTYPE</div>
+        
+        <header class="header">
+            <h1 class="title">使いすぎストッパー</h1>
+            <div class="catchphrase">衝動買いやギャンブルを減らし、お金を計画的に使うための支出管理アプリ</div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左カラム -->
+            <div class="col">
+                <div class="section">
+                    <h2>解決したい課題（バグ）</h2>
+                    <p>お金がないのに、ギャンブルや遊びに使ってしまうことがあります。</p>
+                    <p>収入や生活費を考えずに使ってしまい、後から後悔することがありました。</p>
+                </div>
+                
+                <div class="section">
+                    <h2>ターゲット</h2>
+                    <ul>
+                        <li>自分と同じように衝動的な支出をしてしまう人</li>
+                        <li>学生やアルバイトをしている人</li>
+                        <li>お金の管理を始めたい人</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>プロダクト概要</h2>
+                    <p>収入と生活費を入力すると、自由に使える金額を自動計算します。支出を記録し、カテゴリ別の分析や残金の確認ができます。</p>
+                    <p>遊び・ギャンブルへの支出では警告を表示し、衝動的な支出を減らせるようサポートします。</p>
+                </div>
+            </div>
+
+            <!-- 中央カラム（アプリ画面） -->
+            <div class="col-center">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <!-- iframeを使って作成したアプリを直接表示 -->
+                        <iframe src="./CHIBATECH PROTOTYPE - ポスター_files/index.html"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右カラム -->
+            <div class="col">
+                <div class="section">
+                    <h2>主な機能</h2>
+                    <ul>
+                        <li>収入・生活費の入力と保存</li>
+                        <li>自由に使える金額の自動計算</li>
+                        <li>支出記録と履歴の保存</li>
+                        <li>カテゴリ別支出分析（円グラフ）</li>
+                        <li>節約サポートメッセージ</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>改善内容（v1〜v6）</h2>
+                    <p>ユーザーの声を取り入れ、v1からv6まで改善を繰り返しました。</p>
+                    <ul>
+                        <li>画面を1画面にスリム化</li>
+                        <li>収入・生活費管理の追加</li>
+                        <li>ダッシュボードの追加</li>
+                        <li>カテゴリ分析機能の追加</li>
+                        <li>UIを徹底的にシンプルに改善</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下部カラム -->
+        <div class="bottom-content">
+            <div class="bottom-box">
+                <h2>検証実績とフィードバック</h2>
+                <p><strong>検証方法:</strong> 友達に実際に使ってもらいました。</p>
+                <p><strong>意見:</strong></p>
+                <ul>
+                    <li>収入と生活費が分かるので使いやすい！</li>
+                    <li>機能が増えて便利になったが、シンプルだった頃のほうが見やすい。</li>
+                </ul>
+            </div>
+            
+            <div class="bottom-box">
+                <h2>失敗と学び</h2>
+                <p>機能を増やせば使いやすくなると思っていましたが、実際には「シンプルな画面のほうが使いやすい」という意見をもらいました。</p>
+                <p>そのため、必要な機能だけを残して<strong>見やすさを最優先に重視することの大切さ</strong>を学びました。</p>
+            </div>
+
+            <div class="bottom-box">
+                <h2>今後の展望</h2>
+                <ul>
+                    <li>グラフ分析をさらに充実させる</li>
+                    <li>毎日、継続して利用しやすいUIへとブラッシュアップする</li>
+                    <li>実際の利用者を増やして価値検証を続ける</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <div class="urls">
+                <p><strong>Demo URL:</strong> https://s23a4004ut-dotcom.github.io/musical-octo-journey/</p>
+                <p><strong>GitHub:</strong> https://github.com/s23a4004ut-dotcom/musical-octo-journey</p>
+            </div>
+            <div class="qr-container">
+                <div class="qr-text">デモを<br>試す ▶︎</div>
+                <img src="./CHIBATECH PROTOTYPE - ポスター_files/saved_resource" alt="Demo QR Code" class="qr-code">
+            </div>
+        </footer>
+    </div>
+
+
+</body></html>
